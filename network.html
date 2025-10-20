@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Network Lab — Dokumentasi & Topologi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">Network Lab</div>
+    <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#topology">Topologi</a></li>
+      <li><a href="#equipment">Perangkat</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#config">Contoh Config</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="overview">
+    <div class="hero-content">
+      <h1>Dokumentasi Jaringan & Praktikum</h1>
+      <p>Catatan praktik, topologi, foto lab, dan contoh konfigurasi untuk pembelajaran jaringan.</p>
+      <a class="btn" href="#gallery">Lihat Gallery</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="topology" class="card">
+      <h2>Topologi & Desain</h2>
+      <p>Deskripsi singkat topologi yang digunakan (mis. multi-area OSPF / RIP / DHCP & NAT). Gunakan diagram topologi untuk memperjelas — bisa screenshot Packet Tracer atau gambar diagram.</p>
+      <div class="info-grid">
+        <div>
+          <h3>Tujuan</h3>
+          <p>Menguji routing, DHCP, dan interkoneksi beberapa subnet untuk skenario perusahaan kecil.</p>
+        </div>
+        <div>
+          <h3>Subnet Contoh</h3>
+          <ul>
+            <li>VLAN 10 - 192.168.10.0/24 (Admin)</li>
+            <li>VLAN 20 - 192.168.20.0/24 (User)</li>
+            <li>DMZ - 10.10.10.0/24</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipment" class="card">
+      <h2>Perangkat & Tools</h2>
+      <ul class="equip-list">
+        <li>Router MikroTik / Cisco</li>
+        <li>Switch Managed & Unmanaged</li>
+        <li>Access Point / Wi-Fi</li>
+        <li>PC/Laptop client untuk testing</li>
+        <li>Tools: WinBox, Packet Tracer, Wireshark</li>
+      </ul>
+    </section>
+
+    <section id="gallery" class="card">
+      <h2>Gallery Lab</h2>
+      <p>Foto dokumentasi praktik, foto perangkat, dan hasil capture.</p>
+
+      <div class="gallery-grid">
+        <figure>
+          <img src="nw2.jpeg" alt="Lab 1">
+          <figcaption>Setup Laptop + Router — Praktikum</figcaption>
+        </figure>
+
+        <figure>
+          <img src="nw4.jpeg" alt="Lab 2">
+          <figcaption>WinBox & Konfigurasi DHCP</figcaption>
+        </figure>
+
+        <figure>
+          <img src="nw1.jpeg" alt="Lab 3">
+          <figcaption>Cable & Switch Rack</figcaption>
+        </figure>
+
+        <figure>
+          <img src="nw7.jpeg" alt="Lab 4">
+          <figcaption>Fusion Splicer / FTTH Tool</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="config" class="card">
+      <h2>Contoh Konfigurasi Cepat</h2>
+
+      <h3>Contoh: DHCP server di MikroTik (singkat)</h3>
+      <pre class="code">
+/ip pool
+add name=pool-LAN ranges=192.168.10.100-192.168.10.200
+
+/ip dhcp-server
+add name=dhcp1 interface=bridge-LAN address-pool=pool-LAN disabled=no
+
+/ip dhcp-server network
+add address=192.168.10.0/24 gateway=192.168.10.1 dns-server=8.8.8.8
+      </pre>
+
+      <h3>Contoh: Static route di Router</h3>
+      <pre class="code">
+ip route add dst-address=192.168.20.0/24 gateway=10.0.0.2
+      </pre>
+
+      <p class="note">Catatan: sesuaikan IP & interface sesuai topologi nyata.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Network Lab</strong> — Dokumentasi oleh <b>ralgyy</b>
+  </footer>
+</body>
+</html>
